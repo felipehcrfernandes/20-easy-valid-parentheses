@@ -1,17 +1,18 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        dic = {"(" : 1, ")": -1, "[":2, "]":-2,"{":3,"}":-3}
+        dic = {"(": 1, ")": -1, "[": 2, "]": -2, "{": 3, "}": -3}
         stack = []
-        for idx, c in enumerate(s):
-            if dic[c] > 0:
-                stack.append(c)
-            elif dic[c] < 0:
-                if abs(dic[c]) != stack.pop():
-                    return False
-                else:
+        for ch in s:
+            if dic[ch] > 0:
+                stack.append(ch)
+            else:
+                if stack and dic[ch] + dic[stack[-1]] == 0:
                     stack.pop()
-        return True
+                else:
+                    return False
+        return True if not stack else False
+
 
 S = Solution()
-s = "[]"
+s = "(){}}{"
 print(S.isValid(s))
